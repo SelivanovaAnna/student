@@ -1,0 +1,67 @@
+class Student:
+    def __init__(self, name, age, gpa):
+        self._name = name
+        self._age = age
+        self._gpa = gpa
+        self._hobby = None
+        self._year = None
+
+    def get_name(self):
+        return self._name
+
+    def set_name(self, name):
+        self._name = name
+
+    def get_age(self):
+        return self._age
+
+    def set_age(self, age):
+        self._age = age
+
+    def get_gpa(self):
+        return self._gpa
+
+    def set_gpa(self, gpa):
+        self._gpa = gpa
+
+    def get_hobby(self):
+        return self._hobby
+
+    def set_hobby(self, hobby):
+        self._hobby = hobby
+
+    def get_year(self):
+        return self._year if self._year is not None else "Год обучения не установлен"
+
+    def set_year(self, year):
+        self._year = year
+
+    def show_info(self):
+        print(f"Имя: {self._name}")
+        print(f"Возраст: {self._age}")
+        print(f"Средний балл: {self._gpa}")
+        if self._hobby:
+            print(f"Хобби: {self._hobby}")
+
+    def evaluate(self):
+        if self._gpa > 8:
+            return "Отлично"
+        elif 6 <= self._gpa <= 8:
+            return "Хорошо"
+        elif 4 <= self._gpa < 6:
+            return "Удовлетворительно"
+        else:
+            return "Неудовлетворительно"
+
+student1 = Student("Вася", 18, 4.8)
+student2 = Student("Мария", 19, 7.5)
+student3 = Student("Петр", 21, 5.2)
+
+student2.set_hobby("Плавец")
+student3.set_year(2)
+
+for student in (student1, student2, student3):
+    student.show_info()
+    print("Успехи:", student.evaluate())
+    print("Год обучения:", student.get_year())
+    print("-" * 30)
