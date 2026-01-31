@@ -60,7 +60,7 @@ student3 = Student("Петр", 21, 5.2)
 student2.set_hobby("Плавец")
 student3.set_year(2)
 
-for student in (student1, student2, student3):
+for student in [student1, student2, student3]:
     student.show_info()
     print("Успехи:", student.evaluate())
     print("Год обучения:", student.get_year())
